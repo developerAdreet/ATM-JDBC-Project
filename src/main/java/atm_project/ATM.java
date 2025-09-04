@@ -44,7 +44,7 @@ public class ATM {
 		}
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-//			e.printStackTrace();
+		e.printStackTrace();
 			System.out.println("ACCOUNT ALREADY EXISTS!");
 		}
 	}
@@ -78,7 +78,7 @@ public class ATM {
 			System.out.println("ACCOUNT NUMBER OR PIN IS INCORRECT");	
 			
 			
-//			e.printStackTrace();
+			e.printStackTrace();
 		}
 	}
 	
@@ -128,7 +128,7 @@ public class ATM {
 			System.out.println("ACCOUNT NUMBER OR PIN IS INCORRECT");	
 			
 			
-//			e.printStackTrace();
+		e.printStackTrace();
 		}
 	}
 	
@@ -138,10 +138,10 @@ public class ATM {
 			Connection connection=getDBConnection();
 			String querry="SELECT 	balance from account WHERE accno=? and pin=?";
 			PreparedStatement preparedStatement=connection.prepareStatement(querry);
-			System.out.println("Enter the account number where money has to be withdrawn: ");
+			System.out.println("Enter the account number to check balance: ");
 			String accno=scanner.next();
 			
-			System.out.println("Enter the PIN");
+			System.out.println("Enter the PIN: ");
 			int pin =scanner.nextInt();
 			
 	;
@@ -151,7 +151,7 @@ public class ATM {
 			if(resultSet.next()) {
 				System.out.println("YOUR CURRENT ACCOUNT BALANCE IS: "+resultSet.getDouble("balance"));
 			}else {
-				System.out.println("INVALID ACCOUNT NUMBER OR PIN");
+				System.out.println("INVALID ACCOUNT NUMBER OR PIN:: ");
 			}
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
